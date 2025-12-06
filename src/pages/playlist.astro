@@ -1,0 +1,69 @@
+---
+import "../styles/global.css"
+---
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Playlist | Taylor Swift</title>
+  
+</head>
+<body>
+
+<header>
+  <h1>Taylor Swift Playlist</h1>
+  <nav>
+    <a href="/">Home</a> |
+    <a href="/about">About</a> |
+    <a href="/news">News / Tour</a> |
+    <a href="/playlist">Playlist</a>
+  </nav>
+</header>
+
+<main>
+  <h2>Song List</h2>
+  <ul id="songList">
+    <li>Love Story</li>
+    <li>Blank Space</li>
+    <li>Shake It Off</li>
+    <li>Anti-Hero</li>
+    <li>You Belong With Me</li>
+  </ul>
+
+  <button id="shuffleBtn">Shuffle Songs</button>
+
+  <h3>Add a Song</h3>
+  <input id="songInput" type="text" placeholder="Enter song title">
+  <button id="addBtn">Add Song</button>
+
+  <script>
+    const list = document.getElementById("songList");
+    const shuffleBtn = document.getElementById("shuffleBtn");
+    const input = document.getElementById("songInput");
+    const addBtn = document.getElementById("addBtn");
+
+    shuffleBtn.onclick = () => {
+      const items = Array.from(list.children);
+      items.sort(() => Math.random() - 0.5);
+      list.innerHTML = "";
+      items.forEach(i => list.appendChild(i));
+    };
+
+    addBtn.onclick = () => {
+      const text = input.value.trim();
+      if (text !== "") {
+        const li = document.createElement("li");
+        li.textContent = text;
+        list.appendChild(li);
+        input.value = "";
+      }
+    };
+  </script>
+</main>
+
+<footer>
+  <p>© 2025 Taylor Swift Fan Site</p>
+</footer>
+
+</body>
+</html>
